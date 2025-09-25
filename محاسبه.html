@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>محاسبه درصد</title>
+  <style>
+    body {
+      font-family: 'Tahoma', sans-serif;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px;
+      min-height: 100vh;
+      color: #fff;
+    }
+    .box {
+      background: #fff;
+      color: #111;
+      padding: 30px 35px;
+      margin: 20px;
+      border-radius: 20px;
+      width: 400px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      transition: transform 0.3s;
+    }
+    .box:hover { transform: translateY(-5px); }
+    h3 { text-align:center; margin-bottom:25px; color:#333;}
+    input, button {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #FF7F50;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s;
+    }
+    button:hover { background: #FF6347; }
+    .result {
+      margin-top: 12px;
+      padding: 15px;
+      background: linear-gradient(90deg, #A0E7E5, #B4F8C8);
+      border-left: 6px solid #FF7F50;
+      border-radius: 12px;
+      font-weight: 600;
+      color: #333;
+      transition: background 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h3>محاسبه درصد</h3>
+    <input type="number" id="numberInput" placeholder="عدد را وارد کنید">
+    <button onclick="calculate()">محاسبه</button>
+    <div id="results"></div>
+  </div>
+
+  <script>
+    function roundDownSpecial(num) {
+      if (num >= 1000000 && num < 10000000) {
+        let factor = 100000; // رقم دوم
+        return Math.floor(num / factor) * factor;
+      } else if (num >= 10000000 && num < 100000000) {
+        let factor = 1000000; // رقم سوم
+        return Math.floor(num / factor) * factor;
+      } else if (num >= 100000000 && num < 1000000000) {
+        let factor = 10000000; // رقم چهارم
+        return Math.floor(num / factor) * factor;
+      } else {
+        return Math.floor(num);
+      }
+    }
+
+    function calculate() {
+      const input = parseFloat(document.getElementById('numberInput').value);
+      if (isNaN(input)) return;
+
+      let part30 = input * 0.3;
+      let part70 = input * 0.7;
+
+      let rounded70 = roundDownSpecial(part70);
+      let remaining70 = part70 - rounded70;
+
+      // اضافه کردن مقدار باقی مانده به بخش 30٪
+      let adjusted30 = part30 + remaining70;
+
+      let half70 = rounded70 / 2;
+
+      document.getElementById('results').innerHTML = `
+        <div class="result">30٪: ${part30.toLocaleString()}</div>
+        <div class="result">70٪ (قبل از رند): ${part70.toLocaleString()}</div>
+        <div class="result">70٪ (بعد از رند): ${rounded70.toLocaleString()}</div>
+        <div class="result">باقیمانده 70٪ اضافه شده به 30٪: ${adjusted30.toLocaleString()}</div>
+        <div class="result">70٪ رند شده ÷ ۲: ${half70.toLocaleString()}</div>
+      `;
+    }
+  </script>
+</body>
+</html>
